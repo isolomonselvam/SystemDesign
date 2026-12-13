@@ -17,7 +17,7 @@ A cache keeps frequently read data in memory so the next read is cheap. The hard
 Cache<K,V> (interface)
 └── LruCache<K,V>
     ├── LinkedHashMap in access order   (LRU order comes from this)
-    ├── optional TTL per entry
+    ├── optional TTL, stamped on each entry
     └── counters: hits, misses, evictions, expirations
 
 CacheStats  (snapshot: hits, misses, hit ratio, evictions, expirations)

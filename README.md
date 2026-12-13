@@ -61,7 +61,7 @@ src/
 └── test/
     └── java/
         └── com/
-            └── designpatterns/          # One test class per pattern (plus per-proxy tests)
+            └── designpatterns/          # One test class per pattern (the adapter has two)
 ```
 
 ## 🎨 Design Patterns Included
@@ -190,7 +190,7 @@ mvn test -Dtest="*LruCache*"
 
 Surefire writes an HTML and text report per class to `target/surefire-reports/`.
 
-Time-dependent patterns (circuit breaker, rate limiter, cache TTL) take a `java.time.Clock`. Their tests advance a hand-moved clock instead of sleeping, so the suite is fast and never flaky.
+Time-dependent patterns (circuit breaker, rate limiter, cache TTL) take a `java.time.Clock`. Their tests advance a hand-moved clock instead of sleeping, so those tests are fast and never flaky.
 
 ## 📚 Pattern Examples
 
@@ -301,7 +301,7 @@ Time-dependent patterns (circuit breaker, rate limiter, cache TTL) take a `java.
 
 ### Cache
 - `LruCache` built on a `LinkedHashMap` in access order, so a read protects an entry from eviction
-- Optional TTL per entry, evaluated against an injected `Clock`
+- Optional TTL, stamped on each entry when it is written, evaluated against an injected `Clock`
 - `getOrLoad` provides read-through caching
 - `CacheStats` reports hits, misses, evictions, expirations and the hit ratio
 

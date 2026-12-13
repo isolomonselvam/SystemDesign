@@ -11,7 +11,7 @@ import java.util.function.Function;
 
 /**
  * A bounded cache that evicts the least recently used entry when it is full, with an optional
- * time to live per entry.
+ * time to live stamped on each entry as it is written.
  * <p>
  * The backing map is a {@link LinkedHashMap} in access order, so a read moves an entry to the
  * most-recently-used end and the eldest entry is always the least recently used one.
