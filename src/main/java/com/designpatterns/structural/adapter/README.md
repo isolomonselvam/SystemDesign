@@ -26,7 +26,7 @@ AudioPlayer (Client) ←→ MediaAdapter (Adapter) ←→ AdvancedMediaPlayer (A
 
 ### 2. **Adaptee Interface** (`AdvancedMediaPlayer`)
 - Represents the incompatible interface we want to adapt
-- `playMp4(String fileName)` and `playVlc(String fileName)`
+- `play(String fileName)` plus `getSupportedFormat()`, so new formats need no interface change
 
 ### 3. **Concrete Adaptees** (`Mp4Player`, `VlcPlayer`)
 - Existing classes with specific functionality

@@ -15,19 +15,19 @@ fi
 echo "🔄 Updating Homebrew..."
 brew update
 
-# Install Java 17 (OpenJDK)
+# Install Java 21 (OpenJDK)
 if ! command -v java &> /dev/null; then
-    echo "📦 Installing Java 17 (OpenJDK)..."
-    brew install openjdk@17
+    echo "📦 Installing Java 21 (OpenJDK)..."
+    brew install openjdk@21
     
     # Add Java to PATH
-    echo 'export PATH="/opt/homebrew/opt/openjdk@17/bin:$PATH"' >> ~/.zshrc
-    echo 'export JAVA_HOME="/opt/homebrew/opt/openjdk@17"' >> ~/.zshrc
+    echo 'export PATH="/opt/homebrew/opt/openjdk@21/bin:$PATH"' >> ~/.zshrc
+    echo 'export JAVA_HOME="/opt/homebrew/opt/openjdk@21"' >> ~/.zshrc
     
     # For Intel Macs, use different path
     if [[ $(uname -m) == 'x86_64' ]]; then
-        echo 'export PATH="/usr/local/opt/openjdk@17/bin:$PATH"' >> ~/.zshrc
-        echo 'export JAVA_HOME="/usr/local/opt/openjdk@17"' >> ~/.zshrc
+        echo 'export PATH="/usr/local/opt/openjdk@21/bin:$PATH"' >> ~/.zshrc
+        echo 'export JAVA_HOME="/usr/local/opt/openjdk@21"' >> ~/.zshrc
     fi
     
     source ~/.zshrc
